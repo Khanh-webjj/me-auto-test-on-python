@@ -38,4 +38,28 @@ class OnboardingPage(BasePage):
         elif(num_fear == 4):
             return (self.get_text_of_feature_title() == "AI Filter" 
                 and self.get_text_of_feature_description == "Transform your images into various styles like anime, comic book, and more.")
-        
+
+
+
+# ============================================================
+# LOCATOR DOCUMENTATION - ONBOARDING SCREEN
+# ============================================================
+#
+# STT | Method                 | Resource ID              | Description
+# ----|------------------------|--------------------------|-----------------------------
+# 01  | root()                 | root                     | Root layout
+# 02  | continue_button()      | tv_onboard_continue      | Nút Continue
+# 03  | feature_title()        | tv_feature_title        | Tên feature
+# 04  | feature_description()  | tv_feature_desc         | Mô tả feature
+# 05  | before_label()         | tv_before               | Nhãn Before
+# 06  | after_label()          | tv_after                | Nhãn After
+# 07  | image_before()         | iv_image_before         | Ảnh Before
+# 08  | image_after()          | iv_image_after          | Ảnh After
+# 09  | image_slider()         | fl_image_slider         | Container ảnh so sánh
+# 10  | slider_divider()       | cl_divider              | Thanh phân cách ảnh
+# 11  | handle_slider()        | iv_hand_slider          | Tay nắm slider
+# 12  | preview_viewpager()    | vp_preview_images       | ViewPager onboarding
+# 13  | feature_text_box()     | bv_text_box             | Container nội dung
+# 14  | bottom_card()          | ll_bottom_card          | Container thông tin feature
+#
+# ============================================================
