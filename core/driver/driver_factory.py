@@ -2,7 +2,6 @@ import threading
 from typing import Optional
 from appium.webdriver.webdriver import WebDriver
 
-from conftest import driver
 from core.driver.appium_driver import create_driver
 from core.util.config import Config
 
@@ -22,21 +21,9 @@ class DriverFactory:
     def __init_driver(cls) -> WebDriver:
         # create a new driver instance based on the configuration
         config = Config()
-        platform = config.platform.lower()
-        
-        if platform == 'android':
-            # use the create_driver function from appium_driver.py to create an Android driver
-            driver = create_driver()
-            # set the implicit wait time for the driver
-            driver.implicitly_wait(getattr(config, 'implicit_wait', 10))
-            return driver
-        
-        elif platform == 'ios':
-            # ready for operation for iOS driver creation, currently not implemented
-            raise NotImplementedError("iOS driver creation is not implemented yet.")
-        
-        else: 
-            raise ValueError(f"Unsupported platform: {platform}. Supported platforms are 'android' and 'ios'.")
+        driver = create_driver(config.platform)
+        driver.implicitly_wait(getattr(config, 'implicit_wait', 10))
+        return driver
         
     @classmethod
     def quit_driver(cls) -> None:

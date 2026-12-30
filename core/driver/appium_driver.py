@@ -1,14 +1,16 @@
 from appium import webdriver
 
-from core.driver.capabilities import get_android_options
+from core.driver.capabilities import get_options
 from core.util.config import Config
 
-def create_driver():
+
+def create_driver(platform=None):
     config = Config()
-    options = get_android_options()
+    selected_platform = platform or config.platform
+    options = get_options(selected_platform)
 
     return webdriver.Remote(
-        command_executor=config.appium_server_url, 
-        options=options    
+        command_executor=config.appium_server_url,
+        options=options
     )
 

@@ -1,6 +1,8 @@
 appium:
   server_url: "http://127.0.0.1:4723"
 
+platform: "android"
+
 android:
   platform_name: "Android"
   automation_name: "UiAutomator2"
@@ -9,6 +11,18 @@ android:
   "appium:appWaitActivity": "*"
   no_reset: false
   auto_grant_permissions: true
+
+ios:
+  platform_name: "iOS"
+  automation_name: "XCUITest"
+  device_name: "iPhone"
+  bundle_id: ""
+  udid: ""
+  no_reset: false
+  auto_accept_alerts: true
+  xcode_org_id: ""
+  xcode_signing_id: ""
+  updated_wda_bundle_id: ""
 
 timeouts:
   implicit: 0

@@ -40,6 +40,10 @@ class Config:
         return self.get("appium", "server_url")
 
     @property
+    def platform(self):
+        return self.get("platform")
+
+    @property
     def appium_app_wait_activity(self):
         return self.get("android", "appium:appWaitActivity")
 
@@ -70,3 +74,43 @@ class Config:
     @property 
     def explicit_wait(self):
         return self.get("timeouts", "explicit")
+
+    @property
+    def ios_platform_name(self):
+        return self.get("ios", "platform_name")
+
+    @property
+    def ios_automation_name(self):
+        return self.get("ios", "automation_name")
+
+    @property
+    def ios_device_name(self):
+        return self.get("ios", "device_name")
+
+    @property
+    def ios_bundle_id(self):
+        return self.get("ios", "bundle_id")
+
+    @property
+    def ios_udid(self):
+        return self.get("ios", "udid")
+
+    @property
+    def ios_no_reset(self):
+        return self.get("ios", "no_reset")
+
+    @property
+    def ios_auto_accept_alerts(self):
+        return self.get("ios", "auto_accept_alerts")
+
+    @property
+    def ios_xcode_org_id(self):
+        return self.get("ios", "xcode_org_id")
+
+    @property
+    def ios_xcode_signing_id(self):
+        return self.get("ios", "xcode_signing_id")
+
+    @property
+    def ios_updated_wda_bundle_id(self):
+        return self.get("ios", "updated_wda_bundle_id")
