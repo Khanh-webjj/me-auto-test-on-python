@@ -1,0 +1,6 @@
+reports/*
+!reports/screenshots/
+!reports/html_report/
+reports/*/*
+!reports/screenshots/.gitkeep
+!reports/html_report/.gitkeep

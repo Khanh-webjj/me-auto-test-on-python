@@ -3,7 +3,7 @@ import yaml
 
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
-CONFIG_PATH = PROJECT_ROOT / "config.yaml"
+CONFIG_PATH = PROJECT_ROOT / "config" / "config.yaml"
 
 class Config:
     def __init__(self):

@@ -1,6 +1,6 @@
 
 from appium.webdriver.common.appiumby import AppiumBy
-from config.config import Config
+from core.util.config import Config
 
 
 class OnboardingPageLocators:

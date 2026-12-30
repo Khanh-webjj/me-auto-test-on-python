@@ -1,4 +1,4 @@
-from pages.base_page import BasePage
+from core.base_page import BasePage
 from pages.onboarding_page.onboarding_page_locators import OnboardingPageLocators
 
 

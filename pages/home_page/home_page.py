@@ -1,4 +1,4 @@
-from pages.base_page import BasePage
+from core.base_page import BasePage
 from pages.home_page.home_page_locators import HomePageLocators
 from core.util.gesture import Gesture
 
