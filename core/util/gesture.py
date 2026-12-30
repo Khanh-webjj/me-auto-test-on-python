@@ -1,3 +1,5 @@
+import math
+
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.actions.action_builder import ActionBuilder
 from selenium.webdriver.common.actions.pointer_input import PointerInput
@@ -105,4 +107,96 @@ class Gesture:
         action.w3c_actions.pointer_action.pause(duration / 1000)  # Convert milliseconds to seconds
         action.w3c_actions.pointer_action.move_to_location(end_x, end_y)
         action.w3c_actions.pointer_action.pointer_up()
+        action.perform()
+
+    def pinch(self, element, scale=2.0, duration=1000):
+        rect = element.rect
+        center_x = int(rect["x"] + rect["width"] // 2)
+        center_y = int(rect["y"] + rect["height"] // 2)
+
+        if scale <= 0:
+            raise ValueError("scale must be greater than 0")
+
+        base_distance = min(rect["width"], rect["height"]) * 0.2
+        start_distance = base_distance / 2
+        end_distance = base_distance * scale / 2
+
+        action = ActionChains(self.driver)
+        pointer_one = PointerInput("touch", "finger_one")
+        action.w3c_actions = ActionBuilder(self.driver, mouse=pointer_one)
+        pointer_two = action.w3c_actions.add_pointer_input("touch", "finger_two")
+
+        action.w3c_actions.pointer_action.move_to_location(
+            int(center_x - start_distance), center_y
+        )
+        action.w3c_actions.pointer_action.pointer_down()
+        pointer_two.create_pointer_move(
+            duration=0,
+            x=int(center_x + start_distance),
+            y=center_y,
+            origin="viewport",
+        )
+        pointer_two.create_pointer_down()
+
+        pointer_one.create_pointer_move(
+            duration=duration / 1000,
+            x=int(center_x - end_distance),
+            y=center_y,
+            origin="viewport",
+        )
+        pointer_two.create_pointer_move(
+            duration=duration / 1000,
+            x=int(center_x + end_distance),
+            y=center_y,
+            origin="viewport",
+        )
+        action.w3c_actions.pointer_action.pointer_up()
+        pointer_two.create_pointer_up()
+        action.perform()
+
+    def rotate(self, element, angle=90, duration=1000):
+        rect = element.rect
+        center_x = int(rect["x"] + rect["width"] // 2)
+        center_y = int(rect["y"] + rect["height"] // 2)
+        radius = min(rect["width"], rect["height"]) * 0.25
+
+        radians = math.radians(angle)
+        start_one_x = int(center_x + radius)
+        start_one_y = center_y
+        start_two_x = int(center_x - radius)
+        start_two_y = center_y
+        end_one_x = int(center_x + radius * math.cos(radians))
+        end_one_y = int(center_y + radius * math.sin(radians))
+        end_two_x = int(center_x + radius * math.cos(radians + math.pi))
+        end_two_y = int(center_y + radius * math.sin(radians + math.pi))
+
+        action = ActionChains(self.driver)
+        pointer_one = PointerInput("touch", "finger_one")
+        action.w3c_actions = ActionBuilder(self.driver, mouse=pointer_one)
+        pointer_two = action.w3c_actions.add_pointer_input("touch", "finger_two")
+
+        action.w3c_actions.pointer_action.move_to_location(start_one_x, start_one_y)
+        action.w3c_actions.pointer_action.pointer_down()
+        pointer_two.create_pointer_move(
+            duration=0,
+            x=start_two_x,
+            y=start_two_y,
+            origin="viewport",
+        )
+        pointer_two.create_pointer_down()
+
+        pointer_one.create_pointer_move(
+            duration=duration / 1000,
+            x=end_one_x,
+            y=end_one_y,
+            origin="viewport",
+        )
+        pointer_two.create_pointer_move(
+            duration=duration / 1000,
+            x=end_two_x,
+            y=end_two_y,
+            origin="viewport",
+        )
+        action.w3c_actions.pointer_action.pointer_up()
+        pointer_two.create_pointer_up()
         action.perform()
