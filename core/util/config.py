@@ -35,13 +35,56 @@ class Config:
         
         return value
 
+    @staticmethod
+    def _validate_timeout(key, value, allow_zero=True):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise TypeError(
+                f"Config key '{key}' must be int or float, got "
+                f"{type(value).__name__}: {value!r}"
+            )
+        if allow_zero and value < 0:
+            raise ValueError(
+                f"Config key '{key}' must be >= 0, got {value!r}"
+            )
+        if not allow_zero and value <= 0:
+            raise ValueError(
+                f"Config key '{key}' must be > 0, got {value!r}"
+            )
+        return value
+
+    @staticmethod
+    def _validate_bool(key, value):
+        if type(value) is not bool:
+            raise TypeError(
+                f"Config key '{key}' must be bool, got "
+                f"{type(value).__name__}: {value!r}"
+            )
+        return value
+
+    @staticmethod
+    def _validate_non_empty_string(key, value):
+        if not isinstance(value, str):
+            raise TypeError(
+                f"Config key '{key}' must be str, got "
+                f"{type(value).__name__}: {value!r}"
+            )
+        if not value.strip():
+            raise ValueError(
+                f"Config key '{key}' must not be empty, got {value!r}"
+            )
+        return value
+
     @property 
     def appium_server_url(self):
-        return self.get("appium", "server_url")
+        value = self.get("appium", "server_url")
+        return self._validate_non_empty_string(
+            "appium.server_url", value
+        )
 
     @property
     def platform(self):
-        return self.get("platform")
+        value = self.get("platform")
+        return self._validate_non_empty_string("platform", value)
 
     @property
     def appium_app_wait_activity(self):
@@ -49,7 +92,10 @@ class Config:
 
     @property 
     def platform_name(self):
-        return self.get("android", "platform_name")
+        value = self.get("android", "platform_name")
+        return self._validate_non_empty_string(
+            "android.platform_name", value
+        )
 
     @property 
     def automation_name(self):
@@ -73,19 +119,39 @@ class Config:
 
     @property 
     def no_reset(self):
-        return self.get("android", "no_reset")
+        value = self.get("android", "no_reset")
+        return self._validate_bool("android.no_reset", value)
 
     @property 
     def auto_grant_permissions(self):
-        return self.get("android", "auto_grant_permissions")
+        value = self.get("android", "auto_grant_permissions")
+        return self._validate_bool(
+            "android.auto_grant_permissions", value
+        )
 
     @property 
     def explicit_wait(self):
-        return self.get("timeouts", "explicit")
+        value = self.get("timeouts", "explicit")
+        return self._validate_timeout("timeouts.explicit", value)
+
+    @property
+    def implicit_wait(self):
+        value = self.get("timeouts", "implicit")
+        return self._validate_timeout("timeouts.implicit", value)
+
+    @property
+    def poll_frequency(self):
+        value = self.get("timeouts", "poll_frequency")
+        return self._validate_timeout(
+            "timeouts.poll_frequency", value, allow_zero=False
+        )
 
     @property
     def ios_platform_name(self):
-        return self.get("ios", "platform_name")
+        value = self.get("ios", "platform_name")
+        return self._validate_non_empty_string(
+            "ios.platform_name", value
+        )
 
     @property
     def ios_automation_name(self):
@@ -105,11 +171,15 @@ class Config:
 
     @property
     def ios_no_reset(self):
-        return self.get("ios", "no_reset")
+        value = self.get("ios", "no_reset")
+        return self._validate_bool("ios.no_reset", value)
 
     @property
     def ios_auto_accept_alerts(self):
-        return self.get("ios", "auto_accept_alerts")
+        value = self.get("ios", "auto_accept_alerts")
+        return self._validate_bool(
+            "ios.auto_accept_alerts", value
+        )
 
     @property
     def ios_xcode_org_id(self):

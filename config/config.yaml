@@ -27,5 +27,6 @@ ios:
   updated_wda_bundle_id: ""
 
 timeouts:
-  implicit: 0
+  implicit: 10
   explicit: 10
+  poll_frequency: 0.5

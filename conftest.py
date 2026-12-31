@@ -1,5 +1,8 @@
 from datetime import datetime
+import os
 from pathlib import Path
+import shutil
+import subprocess
 
 import allure
 import pytest
@@ -57,3 +60,42 @@ def pytest_runtest_makereport(item, call):
             f"Could not attach failure screenshot {screenshot_path}: "
             f"{error}"
         )
+
+
+def pytest_sessionfinish(session, exitstatus):
+    if getattr(session.config.option, "collectonly", False):
+        return
+
+    disabled = os.getenv("ALLURE_AUTO_OPEN", "1").lower()
+    if disabled in {"0", "false", "no", "off"}:
+        return
+
+    results_dir = Path("reports/allure-results")
+    if not list(results_dir.glob("*-result.json")):
+        print("Allure auto-open skipped: no test result JSON found")
+        return
+
+    if shutil.which("allure") is None:
+        print("Allure auto-open skipped: allure CLI not found")
+        return
+    if shutil.which("java") is None:
+        print("Allure auto-open skipped: java not found")
+        return
+
+    project_root = Path(__file__).resolve().parent
+    command = (
+        "allure generate reports/allure-results "
+        "-o reports/allure-report --clean "
+        "&& allure open reports/allure-report"
+    )
+    try:
+        subprocess.Popen(
+            command,
+            cwd=project_root,
+            shell=True,
+            start_new_session=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except OSError as error:
+        print(f"Allure auto-open skipped: {error}")

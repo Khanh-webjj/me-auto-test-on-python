@@ -7,13 +7,18 @@ from core.util.config import Config
 class Wait:
     def __init__(self, driver, timeout=None):
         self.driver = driver
+        config = Config()
 
         if timeout is None:
-            timeout = Config().explicit_wait
+            timeout = config.explicit_wait
 
         self.timeout = timeout
 
-        self._wait = WebDriverWait(driver, timeout)
+        self._wait = WebDriverWait(
+            driver,
+            timeout,
+            poll_frequency=config.poll_frequency,
+        )
 
     def clickable(self, locator):
         return self._wait.until(
