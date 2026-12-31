@@ -1,4 +1,9 @@
+import re
+
+from selenium.common.exceptions import TimeoutException
+
 from core.base_page import BasePage
+from core.util.wait import Wait
 from pages.home_page.home_page_locators import HomePageLocators
 from core.util.gesture import Gesture
 
@@ -7,7 +12,35 @@ class HomePage(BasePage):
         super().__init__(driver)
 
     def is_displayed(self):
-        return super().is_displayed(HomePageLocators.root())
+        wait = Wait(self.driver, timeout=max(5, self.wait.timeout))
+        try:
+            wait.presence(HomePageLocators.root())
+            return True
+        except TimeoutException:
+            screenshot_path = "onboarding_home_fail.png"
+            self.driver.save_screenshot(screenshot_path)
+            print(f"Home failure screenshot: {screenshot_path}")
+            print("Home failure UI summary:")
+            target_ids = {
+                "tv_feature_title",
+                "tv_feature_desc",
+                "tv_onboard_continue",
+                "sv_fragment",
+                "tv_top_title",
+            }
+            for node in re.findall(r"<node[^>]*>", self.driver.page_source):
+                resource_id = re.search(
+                    r'resource-id="([^"]*)"', node
+                )
+                text = re.search(r'text="([^"]*)"', node)
+                resource_id_value = resource_id.group(1) if resource_id else ""
+                text_value = text.group(1) if text else ""
+                if resource_id_value.split("/")[-1] in target_ids:
+                    print(
+                        f"resource-id={resource_id_value!r}, "
+                        f"text={text_value!r}"
+                    )
+            return False
 
     #header
     def tap_menu_button(self):

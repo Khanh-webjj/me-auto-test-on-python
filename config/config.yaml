@@ -7,7 +7,9 @@ android:
   platform_name: "Android"
   automation_name: "UiAutomator2"
   device_name: "Android"
+  udid: ""
   app_package: "com.duygiangdg.magiceraser"
+  app_activity: ""
   "appium:appWaitActivity": "*"
   no_reset: false
   auto_grant_permissions: true

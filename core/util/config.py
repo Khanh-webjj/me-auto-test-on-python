@@ -63,6 +63,14 @@ class Config:
     def app_package(self):
         return self.get("android", "app_package")
 
+    @property
+    def udid(self):
+        return self.config.get("android", {}).get("udid")
+
+    @property
+    def app_activity(self):
+        return self.config.get("android", {}).get("app_activity")
+
     @property 
     def no_reset(self):
         return self.get("android", "no_reset")

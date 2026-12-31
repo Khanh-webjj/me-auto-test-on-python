@@ -27,6 +27,8 @@ def test_complete_onboarding_flow():
                     f"App didnt display onboarding screen {next_page} after tapping continue button on screen {current_page}"
                 )
 
+        onboarding.tap_continue_button(wait_for_transition=False)
+
         home_page = HomePage(driver)
         assert home_page.is_displayed(), (
             "App didnt display home screen after tapping continue button on screen 4"

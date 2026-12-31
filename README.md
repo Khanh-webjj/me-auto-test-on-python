@@ -60,26 +60,24 @@
 
 | File | Vai trò | Vấn đề / TODO |
 |---|---|---|
-| `core/util/config.py` | Đọc và truy cập cấu hình từ `config.yaml` | Không có property cho `timeouts.implicit`; key hiện chỉ truy cập được qua `get("timeouts", "implicit")`. |
-| `config/config.yaml` | Cấu hình Appium, Android và timeout | Có `timeouts.implicit`, nhưng `Config` chưa map key này thành property. |
-| `core/driver/driver_factory.py` | Tạo và quản lý driver theo thread | Dùng `config.platform`, nhưng `Config` không có property `platform`; dùng `getattr(config, "implicit_wait", 10)`, nhưng `Config` không có property `implicit_wait`. |
-| `core/util/config.py` | Đọc và truy cập cấu hình | `Config.get()` không validate kiểu dữ liệu; các type trong YAML chưa được kiểm tra tường minh. |
-| `config.yaml` → `config/config.yaml` | Dời file cấu hình vào folder config | Hoàn tất; `CONFIG_PATH` đã cập nhật thành `PROJECT_ROOT / "config" / "config.yaml"`. |
-| `pages/base_page.py` → `core/base_page.py` | Dời BasePage vào core | Hoàn tất; 3 import Page Object đã đổi sang `from core.base_page import BasePage`. |
-| `pages/onboarding_page/onboarding_page_locators.py` | Import Config cho app package | Hoàn tất; import lỗi `from config.config import Config` đã đổi sang `from core.util.config import Config`. |
-| `pages/photo_editor_page/photo_edito_page_locators.py` | Locator của PhotoEditorPage | Tồn đọng: tên file có typo `photo_edito_page_locators.py`; chưa dời/sửa trong đợt này. |
-| `tests/test_device_connection.py`, `tests/test_onboarding.py` | Test kết nối Appium và onboarding flow | Cần Appium server + thiết bị thật để verify; phiên này full pytest chạy được 5/7, 2 test này fail vì connection refused tại `127.0.0.1:4723`. |
-| `core/driver/android_capabilities.py`, `core/driver/ios_capabilities.py` | Tạo options riêng cho UiAutomator2/XCUITest | Hoàn tất; `core/driver/capabilities.py` định tuyến theo platform. |
-| `core/driver/appium_driver.py` | Tạo driver Appium | Hoàn tất; `create_driver()` không tham số vẫn default theo `config.platform`, Android hiện là default. |
-| `core/util/gesture.py`, `core/util/android_gesture.py`, `core/util/ios_gesture.py`, `core/util/w3c_gesture.py` | Router và implementation gesture W3C theo platform | Hoàn tất; `Gesture(driver)` không tham số vẫn tương thích, Android default khi không detect platform. |
-| `config/config.yaml` | Cấu hình Android/iOS | Đã thêm `platform` và nhánh `ios` tối thiểu; `ios.bundle_id`/`ios.udid`/signing keys để trống để người dùng điền khi chạy thật. |
+| `core/util/config.py` | Đọc cấu hình và property Config | `timeouts.implicit` chưa có property; `Config.get()` chưa validate type; `platform`/optional `udid`/`app_activity` đã có. |
+| `config/config.yaml` | Cấu hình Appium/Android/iOS | `timeouts.implicit` chưa map property; `android.udid`/`app_activity` rỗng; `ios.bundle_id`/`ios.udid`/signing keys rỗng. |
+| `core/driver/driver_factory.py` | Tạo/quản lý driver theo thread | `getattr(config, "implicit_wait", 10)` nhưng Config không có `implicit_wait`; cần map hoặc bỏ fallback. |
+| `core/driver/android_capabilities.py` | Tạo Android UiAutomator2 options | Đã check app bằng ADB trước session; app đã cài thì bỏ `app`, chưa cài thì truyền APK từ `ResourceManager`; set `en`/`US`. |
+| `core/driver/ios_capabilities.py` | Tạo iOS XCUITest options | `ios.bundle_id`, `ios.udid`, signing keys đang rỗng; cần điền khi chạy iOS thật. |
+| `pages/photo_editor_page/photo_edito_page_locators.py` | Locator PhotoEditorPage | Tên file còn typo `photo_edito_page_locators.py`. |
+| `pages/onboarding_page/onboarding_page.py` | Page Object onboarding | Đã sửa `feature_title()`, typo `feature_discribe`, assertion `()`; thêm wait title thay đổi và optional không wait cho tap cuối. |
+| `tests/test_onboarding.py` | Test onboarding flow | Đã thêm tap Continue lần 4 sau xác nhận screen 4; tổng 4 lần tap; pass cuối cùng trên `emulator-5554` (1 passed in 18.84s). |
+| `pages/home_page/home_page.py` | Page Object Home | `is_displayed()` chờ root tối thiểu 5s; timeout lưu screenshot và targeted UI summary. |
+| `tests/test_device_connection.py` | Test kết nối Appium | Đã pass trên `emulator-5554` sau auto-check app. |
 
 ## Handover / Phiên tiếp theo
 
-- Sau `git pull`, kiểm tra `config/config.yaml` tồn tại và `core/util/config.py` dùng đúng `CONFIG_PATH`.
-- Chạy compile/import check cho các import `core.base_page` và `core.util.config`.
-- Khởi động Appium server và chuẩn bị thiết bị thật, sau đó chạy lại `test_device_connection.py` và `test_onboarding.py`.
-- Xem xét typo `photo_edito_page_locators.py` nếu muốn đổi tên trong phiên tiếp theo.
+- Khi có nhiều emulator, set `android.udid` rõ ràng; nếu rỗng hệ thống chọn device đầu tiên trạng thái `device`.
+- Xác nhận APK `BSVba_3.3.15_382_202608241527.apk` đúng package/activity trước khi dùng production; app chưa cài sẽ được Appium cài qua capability `app`.
+- Nếu Appium không resolve activity, điền `android.app_activity` hoặc `appium:appActivity` thực tế.
+- Điền `ios.bundle_id`, `ios.udid`, signing keys khi chạy iOS thật.
+- Map `timeouts.implicit`, validate type Config, và xem xét đổi tên `photo_edito_page_locators.py`.
 
 ## Cài đặt & Chạy test
 

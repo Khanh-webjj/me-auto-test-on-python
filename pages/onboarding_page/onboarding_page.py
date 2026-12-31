@@ -1,5 +1,6 @@
 from core.base_page import BasePage
 from pages.onboarding_page.onboarding_page_locators import OnboardingPageLocators
+from selenium.webdriver.support.ui import WebDriverWait
 
 
 class OnboardingPage(BasePage):
@@ -9,15 +10,22 @@ class OnboardingPage(BasePage):
     def is_displayed(self):
         return super().is_displayed(OnboardingPageLocators.root())
 
-    def tap_continue_button(self):
+    def tap_continue_button(self, wait_for_transition=True):
+        old_title = self.get_text_of_feature_title()
         super().click(OnboardingPageLocators.continue_button())
+        if wait_for_transition:
+            WebDriverWait(self.driver, self.wait.timeout).until(
+                lambda driver: driver.find_element(
+                    *OnboardingPageLocators.feature_title()
+                ).text != old_title
+            )
 
     def get_text_of_feature_title(self):
-        return super().get_attribute(OnboardingPageLocators.feature_title, 'text')
+        return super().get_attribute(OnboardingPageLocators.feature_title(), 'text')
 
 
     def get_text_of_feature_description(self):
-        return super().get_attribute(OnboardingPageLocators.feature_discribe, 'text')
+        return super().get_attribute(OnboardingPageLocators.feature_description(), 'text')
 
     def is_onboarding_page_displayed(self, num_fear):
         if num_fear > 4 or num_fear < 1:
@@ -25,19 +33,19 @@ class OnboardingPage(BasePage):
 
         if num_fear == 1:
             return (self.get_text_of_feature_title() == "Easy Remove Object" 
-                and self.get_text_of_feature_description == "Select unwanted objects and remove objects")
+                and self.get_text_of_feature_description() == "Select unwanted objects and remove objects")
 
         elif(num_fear == 2):
             return (self.get_text_of_feature_title() == "Enhance Quality" 
-                and self.get_text_of_feature_description == "Elevate your images instantly—clarity and vibrance at your fingertips!")
+                and self.get_text_of_feature_description() == "Elevate your images instantly—clarity and vibrance at your fingertips!")
 
         elif(num_fear == 3):
             return (self.get_text_of_feature_title() == "Remove Background" 
-                and self.get_text_of_feature_description == "Instantly clean up your pictures! Tap 'Remove Background' to make your photos stand out.")
+                and self.get_text_of_feature_description() == "Instantly clean up your pictures! Tap 'Remove Background' to make your photos stand out.")
 
         elif(num_fear == 4):
             return (self.get_text_of_feature_title() == "AI Filter" 
-                and self.get_text_of_feature_description == "Transform your images into various styles like anime, comic book, and more.")
+                and self.get_text_of_feature_description() == "Transform your images into various styles like anime, comic book, and more.")
 
 
 
