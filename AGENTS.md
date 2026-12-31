@@ -34,3 +34,4 @@
 - **Cấu hình iOS:** `ios.bundle_id`, `ios.udid` và signing keys đang rỗng; cần điền khi chạy trên thiết bị iOS thật.
 - **Allure (Giai đoạn 2):** Cân nhắc gắn thêm `@allure.feature` / `@allure.step` vào tests/pages/components nếu cần báo cáo chi tiết theo từng bước.
 - **Dọn code (tùy chọn):** Đổi tên `pages/photo_editor_page/photo_edito_page_locators.py` thành `photo_editor_page_locators.py` kèm cập nhật import khi có đợt refactor.
+- Danh sách test case: xem `docs/TEST_CASES.md`.
