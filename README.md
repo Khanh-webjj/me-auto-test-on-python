@@ -70,6 +70,11 @@
 | `tests/test_onboarding.py` | Test onboarding flow | Đã thêm tap Continue lần 4 sau xác nhận screen 4; tổng 4 lần tap; pass cuối cùng trên `emulator-5554` (1 passed in 18.84s). |
 | `pages/home_page/home_page.py` | Page Object Home | `is_displayed()` chờ root tối thiểu 5s; timeout lưu screenshot và targeted UI summary. |
 | `tests/test_device_connection.py` | Test kết nối Appium | Đã pass trên `emulator-5554` sau auto-check app. |
+| `pytest.ini` | Cấu hình pytest/Allure | `addopts` có `--alluredir=reports/allure-results`; không dùng `--clean-alluredir`, nên lịch sử kết quả được giữ. |
+| `conftest.py` | Fixture driver và Allure failure hook | Khi phase `call` fail và có driver active, hook lưu screenshot PNG vào `reports/screenshots/` và attach `screenshot` PNG vào Allure; không attach `page_source`. |
+| `requirements.txt` | Dependencies Python | Đã thêm `allure-pytest==2.17.0` và `allure-python-commons==2.17.0`. |
+| `.gitignore` | Ignore file tạo ra | `reports/` đã được ignore toàn bộ. |
+| Allure CLI / Java | Xem báo cáo Allure | Máy hiện có Allure CLI `2.43.0` và Java `25.0.1`; đã kiểm tra sẵn sàng cho `allure serve`. |
 
 ## Handover / Phiên tiếp theo
 
@@ -78,8 +83,12 @@
 - Nếu Appium không resolve activity, điền `android.app_activity` hoặc `appium:appActivity` thực tế.
 - Điền `ios.bundle_id`, `ios.udid`, signing keys khi chạy iOS thật.
 - Map `timeouts.implicit`, validate type Config, và xem xét đổi tên `photo_edito_page_locators.py`.
+- Cân nhắc Giai đoạn 2: gắn `@allure.feature`/`@allure.step` vào tests/pages/components nếu cần phân loại/step report chi tiết.
 
 ## Cài đặt & Chạy test
 
-- Cài đặt: `[TBD]`
-- Chạy test: `[TBD]`
+- Cài đặt: `pip install -r requirements.txt`
+- Chạy test giữ lịch sử Allure: `pytest`
+- Chạy test và xóa lịch sử Allure cũ: `pytest --clean-alluredir`
+- Xem báo cáo Allure: `allure serve reports/allure-results`
+- Xóa sạch kết quả Allure: `rm -rf reports/allure-results/`
