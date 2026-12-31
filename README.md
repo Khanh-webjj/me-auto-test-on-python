@@ -13,6 +13,7 @@
 ```text
 .
 ├── .gitignore
+├── AGENTS.md
 ├── README.md
 ├── config/
 │   └── config.yaml
@@ -41,6 +42,8 @@
 │       ├── resource.py
 │       └── wait.py
 ├── data/
+├── docs/
+│   └── TEST_CASES.md
 ├── pages/
 │   ├── photo_editor_page.py
 │   ├── home_page/

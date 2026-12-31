@@ -9,6 +9,8 @@
 - Không tự ý đổi `timeouts.implicit` về `0` (đã chốt `10` theo yêu cầu dự án để chờ các màn load chậm; lưu ý không cộng dồn khi viết các hàm check negative/invisibility).
 - Không tự ý đổi tên file typo `pages/photo_editor_page/photo_edito_page_locators.py` trừ khi có yêu cầu rõ ràng (nếu đổi phải cập nhật toàn bộ import).
 - Không mở Allure static report bằng `file://`; dùng `allure serve` hoặc `allure open`.
+- Khi thêm, xóa hoặc di chuyển file/folder làm thay đổi cấu trúc dự án, phải tự động cập nhật mục ## Cấu trúc dự án trong README.md cho khớp.
+- Mỗi lần commit/push lên Git phải kèm mô tả ngắn gọn các thay đổi thực tế (Conventional Commits: title + gạch đầu dòng trong body).
 
 ## Commands
 
