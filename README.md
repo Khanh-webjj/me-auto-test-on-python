@@ -23,8 +23,13 @@
 ├── components/
 │   ├── base_component.py
 │   └── panels/
+│       ├── panel.py
 │       ├── brush_panel/
+│       │   ├── brush_panel.py
+│       │   └── brush_panel_locators.py
 │       └── brush_image_panel/
+│           ├── brush_image_panel.py
+│           └── brush_image_panel_locators.py
 ├── core/
 │   ├── base_page.py
 │   ├── driver/
@@ -41,7 +46,6 @@
 │       ├── w3c_gesture.py
 │       ├── resource.py
 │       └── wait.py
-├── data/
 ├── docs/
 │   └── TEST_CASES.md
 ├── pages/
@@ -57,9 +61,8 @@
 │       └── photo_editor_page.py
 ├── reports/
 ├── resources/
-│   ├── apps/
-│   │   └── BSVba_3.3.15_382_202608241527.apk
-│   └── images/
+│   └── apps/
+│       └── BSVba_3.3.15_382_202608241527.apk
 └── tests/
     ├── test_config.py
     ├── test_device_connection.py
@@ -78,7 +81,9 @@
 - Cài đặt: `pip install -r requirements.txt`
 - Chạy test giữ lịch sử Allure: `pytest`
 - Chạy test và xóa lịch sử Allure cũ: `pytest --clean-alluredir`
-- Xem báo cáo Allure: `allure serve reports/allure-results`
+- Xem báo cáo Allure: `allure serve -p 5055 reports/allure-results` hoặc `allure open reports/allure-report`
+- Tắt tự động generate/mở báo cáo Allure (CI / AI agent): `ALLURE_AUTO_OPEN=0 pytest`
 - Không mở trực tiếp `reports/allure-report/index.html` bằng `file://`; trình duyệt chặn fetch/CORS và có thể báo `500 / NetworkError`. Dùng `allure serve -p 5055 reports/allure-results` hoặc `allure open reports/allure-report`.
 - Xóa sạch kết quả Allure: `rm -rf reports/allure-results/`
-- Tiến độ, tồn đọng và handover cho AI agent: xem `AGENTS.md`.
+- Tiến độ, quy ước làm việc và tồn đọng cho AI agent: xem `AGENTS.md`.
+- Danh sách và trạng thái test case: xem `docs/TEST_CASES.md`.
