@@ -9,8 +9,7 @@ def test_device_connection():
         driver = create_driver()
 
         # check Appium session
-        assert (driver.session_id is not None, 
-            "Appium session has not created yet")
+        assert driver.session_id is not None, "Appium session has not created yet"
 
         # check device
         capabilities = driver.capabilities
@@ -22,8 +21,7 @@ def test_device_connection():
         # send command to device to confirm connection
         current_package = driver.current_package
 
-        assert (current_package is not None, 
-            "Coudnt get current package")
+        assert current_package is not None, "Coudnt get current package"
 
         print(f"Current package: {current_package}")
         print(f"Appium connect to device success!")

@@ -17,9 +17,6 @@ class HomePage(BasePage):
             wait.presence(HomePageLocators.root())
             return True
         except TimeoutException:
-            screenshot_path = "onboarding_home_fail.png"
-            self.driver.save_screenshot(screenshot_path)
-            print(f"Home failure screenshot: {screenshot_path}")
             print("Home failure UI summary:")
             target_ids = {
                 "tv_feature_title",

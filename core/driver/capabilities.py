@@ -21,6 +21,3 @@ def get_options(platform=None):
 
     return builder()
 
-
-def get_ios_options():
-    return _PLATFORM_OPTIONS["ios"]()

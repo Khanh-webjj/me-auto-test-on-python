@@ -1,4 +1,5 @@
 from core.util.wait import Wait
+from core.util.gesture import Gesture
 
 
 class BasePage:
@@ -14,7 +15,7 @@ class BasePage:
 
     def long_press(self, locator, duration=2):
         element = self.wait.visible(locator)
-        self.driver.long_press(element, duration)
+        Gesture(self.driver).long_press_component(element, duration * 1000)
 
     def get_text(self, locator):
         return self.wait.visible(locator).text
