@@ -9,8 +9,10 @@ def create_driver(platform=None):
     selected_platform = platform or config.platform
     options = get_options(selected_platform)
 
-    return webdriver.Remote(
+    driver = webdriver.Remote(
         command_executor=config.appium_server_url,
         options=options
     )
+    driver.implicitly_wait(config.implicit_wait)
+    return driver
 

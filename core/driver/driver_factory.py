@@ -22,7 +22,6 @@ class DriverFactory:
         # create a new driver instance based on the configuration
         config = Config()
         driver = create_driver(config.platform)
-        driver.implicitly_wait(config.implicit_wait)
         return driver
         
     @classmethod
