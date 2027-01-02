@@ -73,7 +73,7 @@ class BrushPanelLocators:
 
     @staticmethod
     def adjust_button():
-        return AppiumBy.ID, BrushPanelLocators.AJUST_BUTTON_ID
+        return AppiumBy.ID, BrushPanelLocators.ADJUST_BUTTON_ID
 
     @staticmethod
     def outline_button():

@@ -12,6 +12,7 @@
 - Khi thêm, xóa hoặc di chuyển file/folder làm thay đổi cấu trúc dự án, phải tự động cập nhật mục ## Cấu trúc dự án trong README.md cho khớp.
 - Mỗi lần commit/push lên Git phải kèm mô tả ngắn gọn các thay đổi thực tế (Conventional Commits: title + gạch đầu dòng trong body).
 - Tra cứu locator tại docs/LOCATORS_CATALOG.md (chỉ đọc đúng section màn hình cần sửa để tiết kiệm token).
+- **Locator & Page/Panel convention:** `*_locators.py` import `AppiumBy` và `Config`, khai báo `<Name>Locators` với `app_package = Config().app_package` (không hardcode package). Hằng chuỗi `UPPER_SNAKE_CASE` ở đầu class (đúng hậu tố `_ID`/`_XPATH`), `@staticmethod` getter `lower_snake_case` ở cuối class trả về `(AppiumBy.*, <Class>.<CONST>)` để `Page`/`Panel` gọi trực tiếp (vd: `self.click(BrushPanelLocators.done_button())`). Không khai báo trùng vừa tuple vừa chuỗi+getter cho cùng 1 element.
 
 ## Commands
 

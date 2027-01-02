@@ -22,6 +22,9 @@
 ├── requirements.txt
 ├── components/
 │   ├── base_component.py
+│   ├── shared_locators.py
+│   ├── gallery_picker_locators.py
+│   ├── pro_feature_dialog_locators.py
 │   └── panels/
 │       ├── panel.py
 │       ├── brush_panel/
@@ -51,6 +54,8 @@
 │   ├── LOCATORS_CATALOG.md
 │   └── TEST_CASES.md
 ├── pages/
+│   ├── billing_paywall/
+│   │   └── billing_paywall_locators.py
 │   ├── photo_editor_page.py
 │   ├── home_page/
 │   │   ├── home_page.py
