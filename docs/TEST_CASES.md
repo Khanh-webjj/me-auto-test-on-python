@@ -32,8 +32,8 @@
 
 | ID | File :: Test function | Kịch bản kiểm tra | Trạng thái | Ghi chú |
 |---|---|---|---|---|
-| TC-HOME-001 | — | Mở Home screen và xác nhận root/các action chính. | Draft | Chưa có test function trong `tests/`; đã thu thập `reports/home_full_hierarchy.xml` để đối chiếu locator màn Home trước khi viết test. |
-| TC-PHOTO-EDITOR-001 | — | Mở Photo Editor và xác nhận panel/tool chính. | Draft | Chưa có test function trong `tests/`; đang thiếu XML UI các màn Photo Editor/Brush và còn lỗi/file rỗng trong POM. |
+| TC-HOME-001 | — | Mở Home screen và xác nhận root/các action chính. | Draft | Chưa có test function trong `tests/`; đã có `reports/xml_snapshots/home.xml`, `reports/home_full_hierarchy.xml` và `docs/LOCATORS_CATALOG.md` để viết test. |
+| TC-PHOTO-EDITOR-001 | — | Mở Photo Editor và xác nhận panel/tool chính. | Draft | Chưa có test function trong `tests/`; đã có XML `photo_editor_main` + các sub-panel (`editor_brush`, `editor_adjust`, `editor_crop`...) và `docs/LOCATORS_CATALOG.md`. Còn thiếu `editor_brush_image_panel` và còn lỗi/file rỗng trong POM. |
 
 ## Ghi chú bảo trì
 

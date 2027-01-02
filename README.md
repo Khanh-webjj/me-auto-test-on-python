@@ -88,4 +88,6 @@
 - Không mở trực tiếp `reports/allure-report/index.html` bằng `file://`; trình duyệt chặn fetch/CORS và có thể báo `500 / NetworkError`. Dùng `allure serve -p 5055 reports/allure-results` hoặc `allure open reports/allure-report`.
 - Xóa sạch kết quả Allure: `rm -rf reports/allure-results/`
 - Tiến độ, quy ước làm việc và tồn đọng cho AI agent: xem `AGENTS.md`.
+- Context tổng quan dự án: xem `docs/PROJECT_CONTEXT.md`.
+- Danh mục locator theo nhóm/màn hình: xem `docs/LOCATORS_CATALOG.md`.
 - Danh sách và trạng thái test case: xem `docs/TEST_CASES.md`.
