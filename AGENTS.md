@@ -11,6 +11,7 @@
 - Không mở Allure static report bằng `file://`; dùng `allure serve` hoặc `allure open`.
 - Khi thêm, xóa hoặc di chuyển file/folder làm thay đổi cấu trúc dự án, phải tự động cập nhật mục ## Cấu trúc dự án trong README.md cho khớp.
 - Mỗi lần commit/push lên Git phải kèm mô tả ngắn gọn các thay đổi thực tế (Conventional Commits: title + gạch đầu dòng trong body).
+- Tra cứu locator tại docs/LOCATORS_CATALOG.md (chỉ đọc đúng section màn hình cần sửa để tiết kiệm token).
 
 ## Commands
 

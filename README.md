@@ -47,6 +47,8 @@
 │       ├── resource.py
 │       └── wait.py
 ├── docs/
+│   ├── PROJECT_CONTEXT.md
+│   ├── LOCATORS_CATALOG.md
 │   └── TEST_CASES.md
 ├── pages/
 │   ├── photo_editor_page.py
